@@ -705,6 +705,9 @@ function displaySchedule(schedule, rooms, finalsRounds = []) {
     th.textContent = room;
     headerRow.appendChild(th);
   });
+  const th = document.createElement('th');
+  th.textContent = 'Bye';
+  headerRow.appendChild(th);
   thead.appendChild(headerRow);
   table.appendChild(thead);
 
@@ -723,6 +726,10 @@ function displaySchedule(schedule, rooms, finalsRounds = []) {
       cell.textContent = (match && match.length) ? match.join(' vs ') : '-';
       row.appendChild(cell);
     });
+    // add teams on bye
+    const cell = document.createElement('td');
+    cell.textContent = round['Bye'] && round['Bye'].length ? round['Bye'].join(', ') : '-';
+    row.appendChild(cell);
     tbody.appendChild(row);
   });
 
@@ -738,6 +745,10 @@ function displaySchedule(schedule, rooms, finalsRounds = []) {
       cell.textContent = (roomInfo && roomInfo.teams > 0) ? `${roomInfo.teams} teams` : '-';
       row.appendChild(cell);
     });
+    // displaying teams on bye doesn't make sense for tournament rounds
+    const cell = document.createElement('td');
+    cell.textContent = '-';
+    row.appendChild(cell);
     tbody.appendChild(row);
   });
   
